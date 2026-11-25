@@ -1,9 +1,13 @@
 WSCart revision history
 -=-=-=-=-=-=-=-=-=-=-=-=-
 
-V0.6.1 - 2026-09-07 (FluBBa)
+V0.6.2 - 2026-11-25 (FluBBa)
 	Optimised ADPCM decoding.
 	Updated WSRTC with fixes.
+
+V0.6.1 - 2026-08-12 (FluBBa)
+	Fixed a bug in cart reset.
+	Cleaned up code.
 
 V0.6.0 - 2025-07-24 (FluBBa)
 	Fixed ADPCM decoding for the Karnak chip.

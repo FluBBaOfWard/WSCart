@@ -3,13 +3,12 @@
 //  Bandai WonderSwan WonderWitch flash memory emulation for ARM32.
 //
 //  Created by Fredrik Ahlström on 2024-08-14.
-//  Copyright © 2024-2025 Fredrik Ahlström. All rights reserved.
+//  Copyright © 2024-2026 Fredrik Ahlström. All rights reserved.
 //
 
 #ifdef __arm__
 
-#include "../ARMV30MZ/ARMV30MZmac.h"
-#include "../Sphinx/Sphinx.i"
+#include "../ARMV30MZ/ARMV30MZ.i"
 
 
 // Flash_commands

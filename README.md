@@ -1,3 +1,3 @@
-# WSCart V0.6.1
+# WSCart V0.6.2
 
 WonderSwan cartridge emulation

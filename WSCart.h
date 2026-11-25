@@ -1,3 +1,11 @@
+//
+//  WSCart.h
+//  WSCart
+//
+//  Created by Fredrik Ahlström on 2025-03-10.
+//  Copyright © 2025-2026 Fredrik Ahlström. All rights reserved.
+//
+
 #ifndef WSCART_HEADER
 #define WSCART_HEADER
 

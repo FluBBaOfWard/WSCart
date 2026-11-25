@@ -323,6 +323,8 @@ cartGPIODirR:				;@ 0xCC General Purpose I/O enable/dir?, bit 3-0.
 cartGPIODataR:				;@ 0xCD General Purpose I/O data, bit 3-0.
 ;@----------------------------------------------------------------------------
 	ldrb r0,[spxptr,#wsvGPIOData]
+	ldrb r1,[spxptr,#wsvGPIOEnable]
+	and r0,r0,r1
 	bx lr
 ;@----------------------------------------------------------------------------
 cartWWFlashR:				;@ 0xCE WonderWitch Flash/SRAM select
@@ -333,11 +335,13 @@ cartWWFlashR:				;@ 0xCE WonderWitch Flash/SRAM select
 ;@----------------------------------------------------------------------------
 cartGPIODirW:				;@ 0xCC General Purpose I/O direction, bit 3-0.
 ;@----------------------------------------------------------------------------
+	and r0,r0,#0x0F
 	strb r0,[spxptr,#wsvGPIOEnable]
 	bx lr
 ;@----------------------------------------------------------------------------
 cartGPIODataW:				;@ 0xCD General Purpose I/O data, bit 3-0.
 ;@----------------------------------------------------------------------------
+	and r0,r0,#0x0F
 	strb r0,[spxptr,#wsvGPIOData]
 	bx lr
 ;@----------------------------------------------------------------------------
@@ -519,8 +523,6 @@ sramSize:
 eepromSize:
 	.long 0
 gGameHeader:
-	.long 0
-rtcCounter:
 	.long 0
 cartUpdatePtr:
 	.long 0
