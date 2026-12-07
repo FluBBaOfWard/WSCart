@@ -10,6 +10,8 @@
 #include "../Sphinx/Sphinx.i"
 
 	.global karnakReset
+	.global karnakSelfFlashR
+	.global karnakSelfFlashW
 	.global karnakTimerR
 	.global karnakTimerW
 	.global karnakADPCMR
@@ -47,6 +49,17 @@ timerUpdate:				;@ r0=number of 384KHz clocks.
 	ldmfd sp!,{lr}
 	mov r0,#0
 	b setInterruptExternal
+;@----------------------------------------------------------------------------
+karnakSelfFlashR:			;@ 0xCE
+;@----------------------------------------------------------------------------
+	ldrb r0,[spxptr,#wsvBank1Map]
+	bx lr
+;@----------------------------------------------------------------------------
+karnakSelfFlashW:			;@ 0xCE
+;@----------------------------------------------------------------------------
+	and r0,r0,#0xF
+	strb r0,[spxptr,#wsvBank1Map]
+	bx lr
 ;@----------------------------------------------------------------------------
 karnakTimerR:				;@ 0xD6
 ;@----------------------------------------------------------------------------

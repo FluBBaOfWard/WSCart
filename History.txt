@@ -1,7 +1,8 @@
 WSCart revision history
 -=-=-=-=-=-=-=-=-=-=-=-=-
 
-V0.6.2 - 2026-11-25 (FluBBa)
+V0.6.2 - 2026-12-07 (FluBBa)
+	Better support for Karnak GPIO port.
 	Optimised ADPCM decoding.
 	Updated WSRTC with fixes.
 

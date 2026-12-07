@@ -97,6 +97,8 @@ wsCartReset:				;@ r0=
 	bl eepromReset
 	bl rtcReset
 	ldr spxptr,=sphinx0
+	mov r0,#0xFF
+	strb r0,[spxptr,#wsvCartOpenBus]	;@ 2001, 2003 & Karnak is open bus?
 	bl karnakReset
 
 	ldmfd sp!,{v30ptr,lr}
@@ -488,11 +490,13 @@ cartUnmR:
 	mov r11,r11					;@ No$GBA breakpoint
 	stmfd sp!,{spxptr,lr}
 	bl debugIOUnmappedR
-	mov r0,#0xFF				;@ 2001, 2003 & Karnak is open bus?
-	ldmfd sp!,{spxptr,pc}
+	ldmfd sp!,{spxptr,lr}
+	ldrb r0,[spxptr,#wsvCartOpenBus]	;@ 2001, 2003 & Karnak is open bus?
+	bx lr
 ;@----------------------------------------------------------------------------
-cartUnmW:					;@ Affects open bus value
+cartUnmW:					;@ Affects open bus value?
 ;@----------------------------------------------------------------------------
+//	strb r0,[spxptr,#wsvCartOpenBus]	;@ 2001, 2003 & Karnak is open bus?
 	mov r11,r11					;@ No$GBA breakpoint
 	stmfd sp!,{spxptr,lr}
 	bl debugIOUnmappedW
@@ -643,7 +647,7 @@ KarnakR:
 	.long cartUnmR				;@ 0xCB
 	.long cartGPIODirR			;@ 0xCC General purpose input/output direction, bit 3-0.
 	.long cartGPIODataR			;@ 0xCD General purpose input/output data, bit 3-0.
-	.long cartWWFlashR			;@ 0xCE WonderWitch flash
+	.long karnakSelfFlashR		;@ 0xCE
 	.long BankSwitch4_F_R		;@ 0xCF Alias to 0xC0
 
 	.long BankSwitch1_R			;@ 0xD0 Alias to 0xC1
@@ -675,7 +679,7 @@ KarnakW:
 	.long cartUnmW				;@ 0xCB
 	.long cartGPIODirW			;@ 0xCC General purpose input/output direction, bit 3-0.
 	.long cartGPIODataW			;@ 0xCD General purpose input/output data, bit 3-0.
-	.long cartWWFlashW			;@ 0xCE WonderWitch flash
+	.long karnakSelfFlashW		;@ 0xCE
 	.long BankSwitch4_F_W		;@ 0xCF Alias to 0xC0
 
 	.long BankSwitch1_L_W		;@ 0xD0 Alias to 0xC1
